@@ -4,7 +4,7 @@
   "description": "flutter doctor for AI coding agents on Windows — diagnose, auto-fix, benchmark MCP servers, and sanitize cross-shell commands.",
   "type": "module",
   "bin": {
-    "agentwin": "./dist/cli.js"
+    "agentwin": "dist/cli.js"
   },
   "main": "./dist/cli.js",
   "types": "./dist/types.d.ts",
