@@ -43,7 +43,13 @@ npx agentwin mcp-bench
 npx agentwin shim test "cat /mnt/c/Users/dev/app.ts 2>/dev/null && echo ok"
 ```
 
-Or install globally:
+Or run directly from GitHub before installing globally:
+
+```powershell
+npx github:VuRetVN/agentwin doctor
+```
+
+Or install globally once published on npm:
 
 ```powershell
 npm install -g agentwin
