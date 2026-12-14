@@ -25,7 +25,7 @@ function runCli(args: string[]): { status: number | null; stdout: string; stderr
 test('CLI --version prints semantic version and exits 0', () => {
   const res = runCli(['--version']);
   assert.equal(res.status, 0);
-  assert.equal(res.stdout.trim(), '0.1.0');
+  assert.equal(res.stdout.trim(), '0.1.1');
 });
 
 test('CLI --help prints usage and subcommands', () => {
@@ -42,7 +42,7 @@ test('CLI handles boolean flags placed before subcommand (--json doctor)', async
     const res = runCli(['--json', '--no-color', 'doctor', '--cwd', tmp]);
     assert.equal(res.status, 0, `stderr: ${res.stderr}`);
     const parsed = JSON.parse(res.stdout);
-    assert.equal(parsed.checks.length, 15);
+    assert.equal(parsed.checks.length, 16);
     assert.equal(typeof parsed.score, 'number');
   } finally {
     await fs.rm(tmp, { recursive: true, force: true });

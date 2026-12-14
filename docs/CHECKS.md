@@ -241,3 +241,19 @@
 - **How to fix:**
   - **Manual:** Keep Windows agent workspaces on native NTFS (`C:\...`) and WSL2 agent workspaces inside the Linux filesystem (`/home/...`). Avoid crossing the `/mnt/c` or `\\wsl.localhost` boundary for active builds and `node_modules`.
   - **Automated:** Guidance only.
+
+
+---
+
+### 16. `git.ssl-schannel`
+
+- **Category:** Git
+- **Auto-Fixable:** Yes (`agentwin fix --only git.ssl-schannel --apply`)
+- **Why it breaks AI agents on Windows:** Git for Windows ships with `http.sslBackend=schannel` in its system `etc/gitconfig`. When a Windows machine sits behind a VPN, corporate proxy, local TLS inspector, or antivirus HTTPS scanner, `git push` / `git clone` frequently fails with `schannel: SEC_E_UNTRUSTED_ROOT (0x80090325)` even while Node.js and `gh` CLI succeed.
+- **How `agentwin` detects it:** Reads effective `git config --get http.sslBackend` on `win32`. Reports `warn` when `schannel` is active alongside proxy/custom-CA environment variables (`HTTPS_PROXY`, `HTTP_PROXY`, `NODE_EXTRA_CA_CERTS`), `info` when `schannel` is active without proxy variables, and `pass` when set to `openssl`.
+- **Fix:**
+  ```powershell
+  agentwin fix --only git.ssl-schannel --apply
+  # or manually:
+  git config --global http.sslBackend openssl
+  ```

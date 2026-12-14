@@ -5,6 +5,17 @@ All notable changes to `agentwin` will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.1.1] - 2026-12-14
+
+### Added
+
+- **`git.ssl-schannel` diagnostic check (#16) & auto-fixer:** Detects Windows Git `http.sslBackend=schannel` (`SEC_E_UNTRUSTED_ROOT` behind proxies, VPNs, or HTTPS antivirus scanners) and auto-remediates to `http.sslBackend=openssl` via `agentwin fix --only git.ssl-schannel --apply`.
+- **Animated terminal demo (`assets/demo.svg`)** embedded in `README.md` plus `assets/social-preview.svg` for GitHub OpenGraph sharing.
+
+### Changed
+
+- Upgraded GitHub Actions CI workflow to `actions/checkout@v5` and `actions/setup-node@v5` (eliminating Node 20 runner deprecation warnings).
+
 ## [0.1.0] - 2026-12-14
 
 ### Added

@@ -154,7 +154,7 @@ export interface SystemProbe {
   runExec(cmd: string, args: string[], opts?: { cwd?: string; timeoutMs?: number }): Promise<ExecOutput>;
   whereAll(bin: string): Promise<string[]>;
   readRegistryValue(hiveAndKey: string, valueName: string): Promise<string | null>;
-  getGitConfig(key: string, scope?: 'global' | 'local', cwd?: string): Promise<string | null>;
+  getGitConfig(key: string, scope?: 'global' | 'local' | 'effective', cwd?: string): Promise<string | null>;
   findGitBash(): Promise<string | null>;
   getCodePage(): Promise<number | null>;
   fileExists(filePath: string): Promise<boolean>;

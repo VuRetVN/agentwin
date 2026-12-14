@@ -31,6 +31,7 @@ function createFakeProbe(overrides: {
     'core.longpaths': 'true',
     'core.autocrlf': 'input',
     'core.symlinks': 'true',
+    'http.sslBackend': 'openssl',
   };
 
   return {
@@ -81,11 +82,11 @@ function createFakeProbe(overrides: {
   };
 }
 
-test('runDoctor executes all 15 checks and scores 100 on a healthy Windows environment', async () => {
+test('runDoctor executes all 16 checks and scores 100 on a healthy Windows environment', async () => {
   const probe = createFakeProbe({});
   const report = await runDoctor(probe);
 
-  assert.equal(report.checks.length, 15);
+  assert.equal(report.checks.length, 16);
   assert.deepEqual(
     report.checks.map((c) => c.id),
     [...ALL_CHECK_IDS]
@@ -140,4 +141,38 @@ test('runDoctor catches Windows MCP npx issues, plaintext secrets (masked), bash
   const joinedDetails = (secretCheck?.details ?? []).join('\n');
   assert.ok(!joinedDetails.includes('ghp_1234567890abcdefghijklmnop'), 'Secret must never appear in plaintext');
   assert.ok(joinedDetails.includes('ghp_...mnop'), 'Secret must be masked');
+});
+
+test('runDoctor flags git.ssl-schannel as warn when proxy is active and info otherwise', async () => {
+  const warnProbe = createFakeProbe({
+    env: {
+      APPDATA: 'C:\\Users\\dev\\AppData\\Roaming',
+      CLAUDE_CODE_GIT_BASH_PATH: 'C:\\Program Files\\Git\\bin\\bash.exe',
+      PYTHONUTF8: '1',
+      HTTPS_PROXY: 'http://127.0.0.1:7890',
+    },
+    gitConfig: {
+      'core.longpaths': 'true',
+      'core.autocrlf': 'input',
+      'core.symlinks': 'true',
+      'http.sslBackend': 'schannel',
+    },
+  });
+  const warnReport = await runDoctor(warnProbe);
+  const sslWarn = warnReport.checks.find((c) => c.id === 'git.ssl-schannel');
+  assert.equal(sslWarn?.severity, 'warn');
+  assert.equal(sslWarn?.fixable, true);
+
+  const infoProbe = createFakeProbe({
+    gitConfig: {
+      'core.longpaths': 'true',
+      'core.autocrlf': 'input',
+      'core.symlinks': 'true',
+      'http.sslBackend': 'schannel',
+    },
+  });
+  const infoReport = await runDoctor(infoProbe);
+  const sslInfo = infoReport.checks.find((c) => c.id === 'git.ssl-schannel');
+  assert.equal(sslInfo?.severity, 'info');
+  assert.equal(sslInfo?.fixable, true);
 });

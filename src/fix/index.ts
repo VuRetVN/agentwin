@@ -84,6 +84,7 @@ export async function runFix(probe: SystemProbe, opts: FixOptions = {}): Promise
   const filePatches = new Map<string, string>();
   const envChanges: Array<{ name: string; value: string }> = [];
   let setGitLongPaths = false;
+  let setGitSslOpenSsl = false;
 
   const wants = (checkId: string) => !opts.only || opts.only === checkId;
 
@@ -132,6 +133,25 @@ export async function runFix(probe: SystemProbe, opts: FixOptions = {}): Promise
       preview: 'git config --global core.longpaths true',
     });
     setGitLongPaths = true;
+  }
+
+  // 3b. git.ssl-schannel (auto-applied when warning/failing, or explicitly requested via --only)
+  const sslCheck = report.checks.find((c) => c.id === 'git.ssl-schannel');
+  if (
+    wants('git.ssl-schannel') &&
+    sslCheck &&
+    sslCheck.fixable &&
+    (sslCheck.severity === 'warn' || sslCheck.severity === 'fail' || opts.only === 'git.ssl-schannel')
+  ) {
+    planned.push({
+      id: 'fix.git.ssl-schannel',
+      checkId: 'git.ssl-schannel',
+      description: 'Switch Git HTTPS TLS backend from Schannel to OpenSSL (`http.sslBackend = openssl`)',
+      target: '~/.gitconfig',
+      kind: 'git-config',
+      preview: 'git config --global http.sslBackend openssl',
+    });
+    setGitSslOpenSsl = true;
   }
 
   // 4. mcp.npx-windows
@@ -249,6 +269,16 @@ export async function runFix(probe: SystemProbe, opts: FixOptions = {}): Promise
       applied.push(action);
     } else {
       errors.push({ id: action.id, error: res.stderr || 'git config failed' });
+    }
+  }
+
+  if (setGitSslOpenSsl) {
+    const action = planned.find((a) => a.id === 'fix.git.ssl-schannel')!;
+    const res = await probe.runExec('git', ['config', '--global', 'http.sslBackend', 'openssl']);
+    if (res.code === 0) {
+      applied.push(action);
+    } else {
+      errors.push({ id: action.id, error: res.stderr || 'git config http.sslBackend failed' });
     }
   }
 

@@ -20,7 +20,7 @@ import {
 import { maskSecretsInText } from './utils/secrets.js';
 import { createRealSystemProbe } from './utils/system.js';
 
-const VERSION = '0.1.0';
+const VERSION = '0.1.1';
 
 function printHelp(color = isColorEnabled()): void {
   const lines = [
@@ -30,7 +30,7 @@ function printHelp(color = isColorEnabled()): void {
     '  agentwin [command] [options]',
     '',
     ansi.bold('COMMANDS:', color),
-    '  doctor                 Run all 15 Windows & MCP environment checks (default)',
+    '  doctor                 Run all 16 Windows & MCP environment checks (default)',
     '  fix                    Preview or apply safe, reversible fixes (--dry-run by default)',
     '  restore [backup-id]    Restore files from ~/.agentwin/backups/<timestamp>/',
     '  mcp-bench              Measure MCP server cold-start latency & context token tax',

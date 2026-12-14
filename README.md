@@ -9,6 +9,10 @@
 
 Diagnose, safely auto-fix (with timestamped backups & restore), benchmark MCP server context token tax, and sanitize cross-shell commands for **OpenAI Codex CLI**, **Claude Code**, **Claude Desktop**, **Gemini CLI / Antigravity**, **Cursor**, **Windsurf**, and **VS Code Copilot** — in one zero-dependency command.
 
+<p align="center">
+  <img src="assets/demo.svg" alt="agentwin doctor and mcp-bench terminal demo" width="860" />
+</p>
+
 ---
 
 ## Why `agentwin`?
@@ -27,7 +31,7 @@ Most AI coding CLI tools and MCP ecosystems are developed macOS/Linux-first. On 
 Run directly with `npx` (Node.js >= 20, zero runtime dependencies):
 
 ```powershell
-# 1. Read-only environment & agent config audit (15 checks)
+# 1. Read-only environment & agent config audit (16 checks)
 npx agentwin doctor
 
 # 2. Preview safe auto-fixes without modifying anything
@@ -134,7 +138,7 @@ agentwin shim install --agent claude --scope project --apply
 
 ---
 
-## Diagnostic Checks (15)
+## Diagnostic Checks (16)
 
 Full technical reference and manual remediation steps: [docs/CHECKS.md](docs/CHECKS.md).
 
@@ -146,6 +150,7 @@ Full technical reference and manual remediation steps: [docs/CHECKS.md](docs/CHE
 | `fs.longpaths` | Filesystem | Yes | Windows `LongPathsEnabled` and `git config core.longpaths` |
 | `git.autocrlf` | Git | — | `core.autocrlf=true` / unset causing CRLF patch mismatches |
 | `git.symlinks` | Git | — | Windows Developer Mode & `core.symlinks` for `AGENTS.md`/`CLAUDE.md` symlinks |
+| `git.ssl-schannel` | Git | Yes | Windows Git `http.sslBackend=schannel` (`SEC_E_UNTRUSTED_ROOT` behind VPN/proxies) |
 | `mcp.npx-windows` | MCP | Yes | Bare `npx`/`npm`/`pnpm`/`yarn`/`uvx` commands missing `cmd /c` wrapper (JSON & Codex TOML) |
 | `mcp.missing-binary` | MCP | — | MCP server executables missing from disk or `PATH`/`PATHEXT` |
 | `mcp.unix-paths` | MCP | — | Hardcoded `/Users/`, `/home/`, `/mnt/c/`, `/dev/null` args in Windows configs |
@@ -164,7 +169,7 @@ Full technical reference and manual remediation steps: [docs/CHECKS.md](docs/CHE
 agentwin [command] [options]
 
 Commands:
-  doctor                  Run all 15 Windows & MCP environment checks (default)
+  doctor                  Run all 16 Windows & MCP environment checks (default)
   fix                     Preview or apply safe, reversible fixes (--dry-run default)
   restore [backup-id]     Restore files from ~/.agentwin/backups/<timestamp>/
   mcp-bench               Measure MCP server cold-start latency & context token tax

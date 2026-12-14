@@ -147,5 +147,58 @@ export async function runFilesystemAndGitChecks(probe: SystemProbe): Promise<Che
     }
   }
 
+  // 7. git.ssl-schannel
+  if (!isWin) {
+    results.push({
+      id: 'git.ssl-schannel',
+      category: 'git',
+      title: 'Git HTTPS TLS Backend (Schannel vs OpenSSL)',
+      severity: 'pass',
+      summary: 'Non-Windows Git uses native TLS trust store',
+    });
+  } else {
+    const sslBackend = (await probe.getGitConfig('http.sslBackend', 'effective'))?.toLowerCase();
+    const hasProxyOrCustomCa = Boolean(
+      probe.env.HTTPS_PROXY ||
+        probe.env.https_proxy ||
+        probe.env.HTTP_PROXY ||
+        probe.env.http_proxy ||
+        probe.env.NODE_EXTRA_CA_CERTS
+    );
+    if (sslBackend === 'openssl') {
+      results.push({
+        id: 'git.ssl-schannel',
+        category: 'git',
+        title: 'Git HTTPS TLS Backend (Schannel vs OpenSSL)',
+        severity: 'pass',
+        summary: 'http.sslBackend=openssl (avoids Windows Schannel SEC_E_UNTRUSTED_ROOT failures)',
+      });
+    } else if (sslBackend === 'schannel') {
+      results.push({
+        id: 'git.ssl-schannel',
+        category: 'git',
+        title: 'Git HTTPS TLS Backend (Schannel vs OpenSSL)',
+        severity: hasProxyOrCustomCa ? 'warn' : 'info',
+        summary: hasProxyOrCustomCa
+          ? 'http.sslBackend=schannel with proxy/custom CA active — git push/clone often fails with SEC_E_UNTRUSTED_ROOT'
+          : 'http.sslBackend=schannel (Windows default — may trigger SEC_E_UNTRUSTED_ROOT behind VPNs, proxies, or antivirus HTTPS scanning)',
+        details: [
+          'Git for Windows defaults to Schannel, which fails when certificates diverge from the Windows root store even if Node/gh succeed.',
+        ],
+        remediation:
+          'Run `agentwin fix --only git.ssl-schannel --apply` or `git config --global http.sslBackend openssl`.',
+        fixable: true,
+      });
+    } else {
+      results.push({
+        id: 'git.ssl-schannel',
+        category: 'git',
+        title: 'Git HTTPS TLS Backend (Schannel vs OpenSSL)',
+        severity: 'pass',
+        summary: `http.sslBackend=${sslBackend ?? 'default'}`,
+      });
+    }
+  }
+
   return results;
 }

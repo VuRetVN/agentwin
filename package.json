@@ -1,6 +1,6 @@
 {
   "name": "agentwin",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "flutter doctor for AI coding agents on Windows — diagnose, auto-fix, benchmark MCP servers, and sanitize cross-shell commands.",
   "type": "module",
   "bin": {

@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 640" width="1280" height="640">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b0f14" />
+      <stop offset="100%" stop-color="#111923" />
+    </linearGradient>
+    <style>
+      .sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif; }
+      .mono { font-family: 'Cascadia Code', 'JetBrains Mono', Consolas, monospace; }
+    </style>
+  </defs>
+
+  <rect width="1280" height="640" fill="url(#bgGrad)" />
+  <rect x="24" y="24" width="1232" height="592" rx="18" fill="none" stroke="#263140" stroke-width="1.5" />
+
+  <!-- Left Column: Brand & Pitch -->
+  <rect x="72" y="84" width="156" height="32" rx="16" fill="#162230" stroke="#2d4966" stroke-width="1" />
+  <text x="150" y="105" text-anchor="middle" class="mono" font-size="14" fill="#58a6ff" font-weight="600">ZERO DEPENDENCIES</text>
+
+  <text x="72" y="198" class="sans" font-size="76" font-weight="800" fill="#f0f6fc" letter-spacing="-2">agentwin</text>
+  <text x="72" y="252" class="sans" font-size="27" font-weight="500" fill="#9fb1c5">
+    <tspan fill="#58a6ff" font-weight="700">flutter doctor</tspan> for AI coding agents on Windows.
+  </text>
+
+  <text x="72" y="312" class="sans" font-size="19" fill="#8b949e">Diagnose, safely auto-fix, benchmark MCP token tax,</text>
+  <text x="72" y="340" class="sans" font-size="19" fill="#8b949e">and sanitize PowerShell/WSL paths in one command.</text>
+
+  <!-- Supported Agents Pills -->
+  <g class="mono" font-size="14" font-weight="600">
+    <rect x="72" y="384" width="112" height="34" rx="8" fill="#161b22" stroke="#30363d" />
+    <text x="128" y="406" text-anchor="middle" fill="#e6edf3">Codex CLI</text>
+    <rect x="196" y="384" width="128" height="34" rx="8" fill="#161b22" stroke="#30363d" />
+    <text x="260" y="406" text-anchor="middle" fill="#e6edf3">Claude Code</text>
+    <rect x="336" y="384" width="122" height="34" rx="8" fill="#161b22" stroke="#30363d" />
+    <text x="397" y="406" text-anchor="middle" fill="#e6edf3">Gemini CLI</text>
+    <rect x="470" y="384" width="94" height="34" rx="8" fill="#161b22" stroke="#30363d" />
+    <text x="517" y="406" text-anchor="middle" fill="#e6edf3">Cursor</text>
+  </g>
+
+  <!-- Quickstart command box -->
+  <rect x="72" y="458" width="492" height="58" rx="10" fill="#0d1117" stroke="#3fb950" stroke-width="1.5" />
+  <text x="96" y="494" class="mono" font-size="21" fill="#3fb950" font-weight="700">$</text>
+  <text x="122" y="494" class="mono" font-size="21" fill="#f0f6fc" font-weight="600">npx agentwin doctor</text>
+
+  <text x="72" y="566" class="mono" font-size="16" fill="#6e7681">github.com/VuRetVN/agentwin  ·  MIT License  ·  Node.js &gt;= 20</text>
+
+  <!-- Right Column: Terminal Card -->
+  <rect x="614" y="84" width="594" height="472" rx="12" fill="#0d1117" stroke="#30363d" stroke-width="1.5" />
+  <path d="M 614 96 Q 614 84 626 84 L 1196 84 Q 1208 84 1208 96 L 1208 124 L 614 124 Z" fill="#161b22" />
+  <line x1="614" y1="124" x2="1208" y2="124" stroke="#30363d" stroke-width="1" />
+  <circle cx="638" cy="104" r="6" fill="#f85149" opacity="0.85" />
+  <circle cx="658" cy="104" r="6" fill="#d29922" opacity="0.85" />
+  <circle cx="678" cy="104" r="6" fill="#3fb950" opacity="0.85" />
+  <text x="910" y="109" text-anchor="middle" class="sans" font-size="13" fill="#8b949e" font-weight="600">agentwin doctor · mcp-bench</text>
+
+  <g class="mono" font-size="14.5">
+    <text x="640" y="162" fill="#f0f6fc" font-weight="700">Health Score: <tspan fill="#d29922">[█████████████░░░░░]</tspan> 68/100</text>
+    <text x="640" y="196"><tspan fill="#f85149" font-weight="700">[FAIL]</tspan> <tspan fill="#f0f6fc" font-weight="600">mcp.npx-windows</tspan></text>
+    <text x="656" y="218" fill="#8b949e" font-size="13">2 bare npx entries missing cmd /c</text>
+
+    <text x="640" y="250"><tspan fill="#d29922" font-weight="700">[WARN]</tspan> <tspan fill="#f0f6fc" font-weight="600">shell.git-bash</tspan></text>
+    <text x="656" y="272" fill="#8b949e" font-size="13">CLAUDE_CODE_GIT_BASH_PATH unset</text>
+
+    <text x="640" y="304"><tspan fill="#d29922" font-weight="700">[WARN]</tspan> <tspan fill="#f0f6fc" font-weight="600">config.plaintext-secrets</tspan></text>
+    <text x="656" y="326" fill="#8b949e" font-size="13">1 key masked (sk-...a9c6)</text>
+
+    <text x="640" y="358"><tspan fill="#3fb950" font-weight="700">[PASS]</tspan> <tspan fill="#f0f6fc" font-weight="600">encoding.utf8 · git.ssl</tspan></text>
+
+    <line x1="640" y1="382" x2="1182" y2="382" stroke="#21262d" stroke-width="1" />
+
+    <text x="640" y="410" fill="#58a6ff" font-weight="700">MCP Context Token Tax (Live JSON-RPC)</text>
+    <text x="640" y="440" fill="#e6edf3">node_repl   <tspan fill="#3fb950">79ms</tspan>   4 tools   <tspan fill="#3fb950">664 tok</tspan></text>
+    <text x="640" y="468" fill="#e6edf3">filesystem <tspan fill="#3fb950">312ms</tspan>  14 tools <tspan fill="#d29922">3,420 tok</tspan></text>
+    <text x="640" y="496" fill="#e6edf3">github     <tspan fill="#3fb950">485ms</tspan>  42 tools <tspan fill="#f85149">12,840 tok</tspan></text>
+    <text x="640" y="532" fill="#6e7681" font-size="13">Safe dry-run · Timestamped backup &amp; restore</text>
+  </g>
+</svg>

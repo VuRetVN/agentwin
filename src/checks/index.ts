@@ -13,6 +13,7 @@ export const ALL_CHECK_IDS = [
   'fs.longpaths',
   'git.autocrlf',
   'git.symlinks',
+  'git.ssl-schannel',
   'mcp.npx-windows',
   'mcp.missing-binary',
   'mcp.unix-paths',

@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 500" width="860" height="500" role="img" aria-label="agentwin doctor and mcp-bench terminal demo">
+  <defs>
+    <style>
+      .bg { fill: #0d1117; }
+      .bar { fill: #161b22; }
+      .border { fill: none; stroke: #30363d; stroke-width: 1.5; }
+      .mono { font-family: 'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace; font-size: 13px; }
+      .title { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 12.5px; fill: #8b949e; font-weight: 600; }
+      .dim { fill: #6e7681; }
+      .fg { fill: #e6edf3; }
+      .green { fill: #3fb950; font-weight: 600; }
+      .yellow { fill: #d29922; font-weight: 600; }
+      .red { fill: #f85149; font-weight: 600; }
+      .cyan { fill: #58a6ff; }
+      .bold { fill: #f0f6fc; font-weight: 700; }
+      .line { opacity: 0; animation: appear 0.25s ease-out forwards; }
+      .l1  { animation-delay: 0.2s; }
+      .l2  { animation-delay: 0.7s; }
+      .l3  { animation-delay: 1.0s; }
+      .l4  { animation-delay: 1.3s; }
+      .l5  { animation-delay: 1.6s; }
+      .l6  { animation-delay: 1.9s; }
+      .l7  { animation-delay: 2.2s; }
+      .l8  { animation-delay: 2.6s; }
+      .l9  { animation-delay: 3.1s; }
+      .l10 { animation-delay: 3.6s; }
+      .l11 { animation-delay: 4.0s; }
+      .l12 { animation-delay: 4.4s; }
+      @keyframes appear { from { opacity: 0; transform: translateY(2px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+  </defs>
+
+  <!-- Window Frame -->
+  <rect class="bg" x="1" y="1" width="858" height="498" rx="10" />
+  <path class="bar" d="M 1 11 Q 1 1 11 1 L 849 1 Q 859 1 859 11 L 859 38 L 1 38 Z" />
+  <line x1="1" y1="38" x2="859" y2="38" stroke="#30363d" stroke-width="1" />
+  <rect class="border" x="1" y="1" width="858" height="498" rx="10" />
+
+  <!-- Window Controls & Title -->
+  <circle cx="22" cy="20" r="5.5" fill="#f85149" opacity="0.85" />
+  <circle cx="42" cy="20" r="5.5" fill="#d29922" opacity="0.85" />
+  <circle cx="62" cy="20" r="5.5" fill="#3fb950" opacity="0.85" />
+  <text x="430" y="24" text-anchor="middle" class="title">Windows PowerShell — agentwin v0.1.1</text>
+
+  <!-- Command 1 -->
+  <g class="mono line l1">
+    <text x="22" y="68"><tspan class="cyan">PS C:\Users\dev\my-app&gt;</tspan> <tspan class="bold">npx agentwin doctor</tspan></text>
+  </g>
+
+  <!-- Header Box -->
+  <g class="mono line l2">
+    <rect x="22" y="82" width="816" height="84" rx="6" fill="#161b22" stroke="#30363d" stroke-width="1" />
+    <text x="36" y="103" class="bold">agentwin doctor v0.1.1 <tspan class="dim">· win32 (10.0.26200) · 5 configs (4 MCP servers)</tspan></text>
+    <text x="36" y="127" class="fg">Health Score: <tspan class="yellow">[███████████████░░░░░░░]</tspan> <tspan class="bold">68/100</tspan></text>
+    <text x="36" y="150" class="fg">Summary: <tspan class="green">10 pass</tspan> <tspan class="dim">·</tspan> <tspan class="yellow">4 warn</tspan> <tspan class="dim">·</tspan> <tspan class="red">1 fail</tspan> <tspan class="dim">·</tspan> <tspan class="cyan">1 info</tspan></text>
+  </g>
+
+  <!-- Check lines -->
+  <g class="mono line l3">
+    <text x="22" y="192"><tspan class="red">[FAIL]</tspan> <tspan class="bold">mcp.npx-windows</tspan> <tspan class="dim">—</tspan> <tspan class="fg">2 bare `npx` MCP entries missing `cmd /c` (Codex TOML + .mcp.json)</tspan></text>
+  </g>
+  <g class="mono line l4">
+    <text x="22" y="214"><tspan class="yellow">[WARN]</tspan> <tspan class="bold">shell.git-bash</tspan> <tspan class="dim">—</tspan> <tspan class="fg">Git Bash found, but CLAUDE_CODE_GIT_BASH_PATH is unset</tspan></text>
+  </g>
+  <g class="mono line l5">
+    <text x="22" y="236"><tspan class="yellow">[WARN]</tspan> <tspan class="bold">hooks.bash-on-windows</tspan> <tspan class="dim">—</tspan> <tspan class="fg">2 hooks invoke `/bin/bash *.sh` directly on Windows</tspan></text>
+  </g>
+  <g class="mono line l6">
+    <text x="22" y="258"><tspan class="yellow">[WARN]</tspan> <tspan class="bold">config.plaintext-secrets</tspan> <tspan class="dim">—</tspan> <tspan class="fg">1 hardcoded key detected (masked: </tspan><tspan class="cyan">sk-...a9c6</tspan><tspan class="fg">)</tspan></text>
+  </g>
+  <g class="mono line l7">
+    <text x="22" y="280"><tspan class="green">[PASS]</tspan> <tspan class="bold">encoding.utf8</tspan> <tspan class="dim">—</tspan> <tspan class="fg">Code page 65001 and PYTHONUTF8=1 active</tspan></text>
+  </g>
+  <g class="mono line l8">
+    <text x="22" y="304"><tspan class="yellow">Tip:</tspan> <tspan class="fg">3 issues auto-fixable safely with backup via </tspan><tspan class="cyan">npx agentwin fix --apply</tspan></text>
+  </g>
+
+  <!-- Divider -->
+  <line x1="22" y1="322" x2="838" y2="322" stroke="#21262d" stroke-width="1" />
+
+  <!-- Command 2: mcp-bench -->
+  <g class="mono line l9">
+    <text x="22" y="346"><tspan class="cyan">PS C:\Users\dev\my-app&gt;</tspan> <tspan class="bold">npx agentwin mcp-bench</tspan></text>
+  </g>
+  <g class="mono line l10">
+    <text x="22" y="372" class="dim">Server        Agent    Status   Cold-Start   Tools   Est. Token Tax</text>
+    <text x="22" y="388" class="dim">────────────────────────────────────────────────────────────────────────</text>
+    <text x="22" y="408"><tspan class="fg">node_repl     codex   </tspan><tspan class="green">ok      </tspan><tspan class="fg">  79ms         4      </tspan><tspan class="green">664</tspan></text>
+  </g>
+  <g class="mono line l11">
+    <text x="22" y="430"><tspan class="fg">filesystem    claude  </tspan><tspan class="green">ok      </tspan><tspan class="fg"> 312ms        14      </tspan><tspan class="yellow">3,420 (WARN)</tspan></text>
+    <text x="22" y="452"><tspan class="fg">github        cursor  </tspan><tspan class="green">ok      </tspan><tspan class="fg"> 485ms        42      </tspan><tspan class="red">12,840 (HIGH TAX)</tspan></text>
+  </g>
+  <g class="mono line l12">
+    <text x="22" y="480" class="dim">Total MCP context tax: <tspan class="bold">16,924 est. tokens</tspan> across 3/3 healthy servers · 0 runtime deps</text>
+  </g>
+</svg>
