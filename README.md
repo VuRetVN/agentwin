@@ -1,6 +1,8 @@
 # agentwin
 
 [![CI](https://github.com/VuRetVN/agentwin/actions/workflows/ci.yml/badge.svg)](https://github.com/VuRetVN/agentwin/actions/workflows/ci.yml)
+[![npm version](https://img.shields.io/npm/v/agentwin.svg)](https://www.npmjs.com/package/agentwin)
+[![npm downloads](https://img.shields.io/npm/dm/agentwin.svg)](https://www.npmjs.com/package/agentwin)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Node.js >= 20](https://img.shields.io/badge/node-%3E%3D20-339933.svg)](https://nodejs.org/)
 [![Dependencies: 0](https://img.shields.io/badge/runtime%20dependencies-0-brightgreen.svg)](package.json)
@@ -47,13 +49,7 @@ npx agentwin mcp-bench
 npx agentwin shim test "cat /mnt/c/Users/dev/app.ts 2>/dev/null && echo ok"
 ```
 
-Or run directly from GitHub before installing globally:
-
-```powershell
-npx github:VuRetVN/agentwin doctor
-```
-
-Or install globally once published on npm:
+Or install globally:
 
 ```powershell
 npm install -g agentwin
