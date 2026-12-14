@@ -1,0 +1,85 @@
+name: Bug Report
+description: Report a Windows compatibility issue, false positive/negative check, or crash in agentwin
+title: "[Bug]: "
+labels: ["bug", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting an issue in **agentwin**! Please provide your environment details and `doctor --json` output (with any sensitive paths or tokens redacted) so we can reproduce it quickly.
+
+  - type: textarea
+    id: summary
+    attributes:
+      label: What happened?
+      description: A clear and concise description of the bug and what you expected to happen instead.
+      placeholder: Running `agentwin fix --apply` failed to wrap `npx` in `.mcp.json` when...
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to reproduce
+      description: Exact commands or configuration snippet that triggers the issue.
+      value: |
+        1. Create config file with '...'
+        2. Run `agentwin ...`
+        3. Observe error:
+    validations:
+      required: true
+
+  - type: input
+    id: windows-version
+    attributes:
+      label: Windows Version & Build
+      description: Run `winver` or `(Get-CimInstance Win32_OperatingSystem).Version`
+      placeholder: Windows 11 24H2 (Build 26100)
+    validations:
+      required: true
+
+  - type: dropdown
+    id: shell
+    attributes:
+      label: Primary Shell
+      description: Which shell were you running `agentwin` (or your AI coding agent) in?
+      options:
+        - PowerShell 7+ (pwsh)
+        - Windows PowerShell 5.1 (powershell.exe)
+        - Git Bash (MSYS2 / MINGW64)
+        - WSL2 (Ubuntu / Debian / etc.)
+        - Command Prompt (cmd.exe)
+        - Other
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: target-agents
+    attributes:
+      label: Target AI Coding Agent(s)
+      description: Select any agents whose config files or behavior were involved.
+      options:
+        - label: OpenAI Codex CLI (`~/.codex/config.toml`)
+        - label: Claude Code (`~/.claude.json`, `.mcp.json`, `.claude/settings.json`)
+        - label: Claude Desktop (`%APPDATA%\Claude\claude_desktop_config.json`)
+        - label: Gemini CLI (`~/.gemini/settings.json`)
+        - label: Cursor (`~/.cursor/mcp.json`, `.cursor/mcp.json`)
+        - label: Windsurf (`~/.codeium/windsurf/mcp_config.json`)
+        - label: VS Code / GitHub Copilot (`.vscode/mcp.json`)
+
+  - type: textarea
+    id: doctor-output
+    attributes:
+      label: "`agentwin doctor --json` Output (Secrets Redacted)"
+      description: |
+        Paste the JSON output from `agentwin doctor --json` (or `npx agentwin doctor --json`).
+        **Security check:** Confirm no API keys, bearer tokens, or private usernames/paths remain before submitting.
+      render: json
+      placeholder: |
+        {
+          "platform": "win32",
+          "score": 72,
+          "checks": [...]
+        }
+    validations:
+      required: true

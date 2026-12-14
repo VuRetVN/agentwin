@@ -1,0 +1,52 @@
+name: Feature Request
+description: Propose a new diagnostic check, AI agent config parser, auto-fixer, or shim rule
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Have an idea for a new Windows diagnostic check, agent config location, auto-fixer, or cross-shell shim rule? Fill out the details below.
+
+  - type: dropdown
+    id: category
+    attributes:
+      label: Feature Category
+      options:
+        - New Diagnostic Check (`doctor`)
+        - New Auto-Fixer (`fix` / `restore`)
+        - New Agent Config Discovery (`codex` / `claude` / `gemini` / `cursor` / `windsurf` / other)
+        - MCP Benchmark Improvement (`mcp-bench`)
+        - Cross-Shell Command Shim (`shim`)
+        - Documentation / DX
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Windows Failure Mode / Problem Statement
+      description: Describe the real-world Windows issue AI coding agents hit and why it causes friction or silent failures.
+      placeholder: When an agent runs `...` on Windows 11, PowerShell 5.1 fails because...
+    validations:
+      required: true
+
+  - type: textarea
+    id: detection-and-fix
+    attributes:
+      label: Proposed Detection & Remediation
+      description: |
+        - **How should `agentwin` detect it?** (registry key, `git config`, `where.exe`, config JSON/TOML pattern, etc.)
+        - **What is the safe manual or automated fix?** (include rollback considerations if proposing a fixer)
+      placeholder: |
+        Detection: Check `git config --get ...` via `SystemProbe.getGitConfig()`.
+        Remediation: Recommend setting `...` or update config with backup in `~/.agentwin/backups/`.
+    validations:
+      required: true
+
+  - type: textarea
+    id: target-agent-or-shell
+    attributes:
+      label: Affected Agents, Shells, or Config Paths
+      description: List any specific config file paths, Windows builds, or shells involved.
+      placeholder: Applies to Cursor (`~/.cursor/mcp.json`) and Claude Code (`.mcp.json`) on Windows 10/11.

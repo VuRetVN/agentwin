@@ -1,0 +1,53 @@
+{
+  "name": "agentwin",
+  "version": "0.1.0",
+  "description": "flutter doctor for AI coding agents on Windows — diagnose, auto-fix, benchmark MCP servers, and sanitize cross-shell commands.",
+  "type": "module",
+  "bin": {
+    "agentwin": "./dist/cli.js"
+  },
+  "main": "./dist/cli.js",
+  "types": "./dist/types.d.ts",
+  "files": [
+    "dist",
+    "!dist/test",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "build": "tsc",
+    "test": "npm run build && node --test dist/test/*.test.js",
+    "typecheck": "tsc --noEmit",
+    "dev": "npm run build && node dist/cli.js"
+  },
+  "keywords": [
+    "ai",
+    "agents",
+    "windows",
+    "mcp",
+    "claude-code",
+    "codex",
+    "cursor",
+    "gemini",
+    "doctor",
+    "cli"
+  ],
+  "author": "VuRetVN",
+  "homepage": "https://github.com/VuRetVN/agentwin#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/VuRetVN/agentwin.git"
+  },
+  "bugs": {
+    "url": "https://github.com/VuRetVN/agentwin/issues"
+  },
+  "license": "MIT",
+  "dependencies": {},
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.7.0"
+  }
+}
