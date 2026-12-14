@@ -98,7 +98,8 @@ export interface ConfigTarget {
 
 export function getCandidateConfigTargets(probe: SystemProbe, cwd = probe.cwd): ConfigTarget[] {
   const home = probe.homedir;
-  const join = probe.platform === 'win32' ? path.win32.join : path.posix.join;
+  const usesWinPaths = /^[a-zA-Z]:[\\/]/.test(home) || home.includes('\\');
+  const join = usesWinPaths ? path.win32.join : path.posix.join;
 
   const appData =
     probe.env.APPDATA ||
